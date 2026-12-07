@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presupuestos de reforma automáticos | Construye Digital</title>
+<meta name="description" content="Para empresas de reformas: del audio en la obra al presupuesto en PDF con tus precios y tu logo, listo el mismo día. Reserva una llamada gratuita de 20 minutos.">
+<link rel="canonical" href="https://presupuestos.construyedigital.es/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tus presupuestos de reforma, listos el mismo día">
+<meta property="og:description" content="Con tus precios y tu logo. Tú solo los revisas y los envías. Llamada gratuita de 20 minutos.">
+<meta property="og:image" content="https://presupuestos.construyedigital.es/assets/video1-poster.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="theme-color" content="#030817">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="preload" href="/assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/vsl.css">
+<script src="/assets/config.js"></script>
+<script src="/assets/consent.js"></script>
+<script src="/assets/landing.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#reservar">Ir al calendario</a>
+
+<!-- Iconos reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-sonido" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+</svg>
+
+<main>
+<!-- ===================== 1. CABECERA + BOTÓN DE RESERVA (lo primero) ===================== -->
+<section class="vsl-hero">
+  <div class="envoltorio">
+    <div class="logo-caja sube d1"><img src="/assets/logo-64.png" alt="Construye Digital" width="54" height="54"></div>
+
+    <div class="etiqueta sube d2"><span class="punto" aria-hidden="true"></span>Solo para empresas de reformas y construcción</div>
+
+    <h1 class="titular sube d3">Convierte un <strong>audio desde la obra</strong> en un <strong>presupuesto en PDF</strong> con tus precios y tu logo, listo para enviar <strong>el mismo día</strong>.</h1>
+
+    <a class="boton boton--hero sube d4" href="#reservar" data-ir-calendario>
+      <svg aria-hidden="true"><use href="#i-cal"/></svg>Reservar mi llamada gratuita
+    </a>
+    <p class="micro sube d4"><span>20 minutos</span> · <span>Por Google Meet</span> · <span>Gratis y sin compromiso</span></p>
+
+    <!-- ===================== 2. VÍDEO 1 ===================== -->
+    <div class="video-zona sube d5">
+      <div class="marco">
+        <video id="video-principal" autoplay muted loop playsinline preload="metadata" poster="/assets/video1-poster.jpg" aria-label="Vídeo: ¿cuántas obras has perdido por tardar en enviar el presupuesto?">
+          <source src="/assets/video1.mp4" type="video/mp4">
+        </video>
+        <button class="sonido" type="button" id="activar-sonido"><svg aria-hidden="true"><use href="#i-sonido"/></svg>Activar sonido</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 3. CALENDARIO (sin formulario) ===================== -->
+<section class="reservar" id="reservar">
+  <div class="envoltorio">
+    <div class="cabeza">
+      <p class="kicker">Elige día y hora</p>
+      <h2>Reserva tu <strong>llamada gratuita</strong> de 20 minutos</h2>
+    </div>
+    <div class="cal-caja"><div id="cal-inline" aria-label="Calendario de reservas"></div></div>
+    <ul class="garantias">
+      <li>Solo te pedimos nombre y correo</li>
+      <li>Te llega el enlace de Google Meet por correo</li>
+      <li>Puedes cambiar o cancelar la cita</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== 4. MÍRALO EN 30 SEGUNDOS =====================
+     Ocupa el lugar de "Casos de éxito" de la página de referencia.
+     PENDIENTE: cuando haya testimonios REALES (con permiso), pueden ir aquí.
+     No inventar nombres, reseñas ni cifras. -->
+<section class="mira">
+  <div class="envoltorio">
+    <div class="cabeza">
+      <p class="kicker">Míralo en 30 segundos</p>
+    </div>
+    <div class="columnas">
+      <div class="col">
+        <p class="kicker">El problema</p>
+        <p class="frase">Si sigues haciendo los presupuestos a las once de la noche, este vídeo es para ti.</p>
+        <div class="marco">
+          <video controls playsinline preload="none" poster="/assets/video2-poster.jpg" aria-label="Vídeo: presupuestos a las once de la noche">
+            <source src="/assets/video2.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+      <div class="col">
+        <p class="kicker">Cómo funciona</p>
+        <p class="frase">Del audio en la obra al presupuesto en PDF con tu logo, paso a paso.</p>
+        <div class="marco">
+          <video controls playsinline preload="none" poster="/assets/video3-poster.jpg" aria-label="Vídeo: demostración del audio al PDF">
+            <source src="/assets/video3.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 5. BOTÓN FINAL ===================== -->
+<section class="final">
+  <div class="envoltorio">
+    <a class="boton" href="#reservar" data-ir-calendario>
+      <svg aria-hidden="true"><use href="#i-cal"/></svg>Reservar mi llamada<svg aria-hidden="true"><use href="#i-cal"/></svg>
+    </a>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="envoltorio">
+    <p class="copy">Copyright 2026 | CONSTRUYE DIGITAL</p>
+    <nav aria-label="Información legal">
+      <a href="/privacidad">Política de Privacidad</a>
+      <a href="/aviso-legal">Aviso Legal</a>
+      <a href="/cookies">Política de Cookies</a>
+      <button class="enlace" type="button" data-abrir-cookies>Configurar cookies</button>
+    </nav>
+    <p class="contacto">Construye Digital · Zakaria Allali · <a href="mailto:correo@construyedigital.es">correo@construyedigital.es</a> · <a href="tel:+34602849099">602 849 099</a></p>
+  </div>
+</footer>
+
+<div class="cta-movil oculto"><a class="boton" href="#reservar" data-ir-calendario><svg aria-hidden="true"><use href="#i-cal"/></svg>Reservar mi llamada gratuita</a></div>
+
+<div class="cookies" id="cookies" role="dialog" aria-labelledby="cookies-titulo" aria-live="polite" hidden>
+  <h2 id="cookies-titulo">Tu privacidad</h2>
+  <p>Usamos cookies de Meta (Facebook) para medir los resultados de nuestros anuncios. Solo se activan si las aceptas. Puedes cambiar de opinión cuando quieras en «Configurar cookies». <a href="/cookies">Más información</a>.</p>
+  <div class="acciones">
+    <button type="button" class="rechazar">Rechazar</button>
+    <button type="button" class="aceptar">Aceptar</button>
+  </div>
+</div>
+</body>
+</html>

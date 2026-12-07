@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¡Llamada reservada! | Construye Digital</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#008C5F">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/assets/styles.css">
+<script src="/assets/config.js"></script>
+<script src="/assets/consent.js"></script>
+</head>
+<body>
+<header class="cabecera">
+  <div class="contenedor">
+    <a class="marca" href="/"><img src="/assets/logo-64.png" alt="" width="40" height="40">Construye Digital</a>
+  </div>
+</header>
+
+<main class="pagina">
+  <div class="contenedor">
+    <div class="gracias-caja">
+      <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h1>¡Llamada reservada!</h1>
+      <p id="cuando">Te hemos enviado un correo con la confirmación y el enlace de Google Meet.</p>
+      <ol class="gracias-pasos">
+        <li><strong>Revisa tu correo</strong> (y la carpeta de spam, por si acaso). Ahí tienes el enlace de la videollamada.</li>
+        <li><strong>Ten a mano un presupuesto tuyo</strong>, en PDF, Excel o en papel. Así te enseñamos cómo quedaría.</li>
+        <li><strong>¿Te ha surgido algo?</strong> Puedes cambiar o cancelar la cita desde el correo de confirmación.</li>
+      </ol>
+      <p style="margin-top:24px">¿Alguna duda? Escríbenos a <a href="mailto:correo@construyedigital.es">correo@construyedigital.es</a> o llama al <a href="tel:+34602849099">602 849 099</a>.</p>
+      <a class="boton-sec" href="/">Volver al inicio</a>
+    </div>
+  </div>
+</main>
+
+<footer class="pie" style="padding-bottom:44px">
+  <div class="contenedor">
+    <p>Construye Digital · Zakaria Allali</p>
+    <nav aria-label="Información legal">
+      <a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a><a href="/cookies">Cookies</a>
+      <button class="enlace" type="button" data-abrir-cookies>Configurar cookies</button>
+    </nav>
+  </div>
+</footer>
+
+<div class="cookies" id="cookies" role="dialog" aria-labelledby="cookies-titulo" aria-live="polite" hidden>
+  <h2 id="cookies-titulo">Tu privacidad</h2>
+  <p>Usamos cookies de Meta (Facebook) para medir los resultados de nuestros anuncios. Solo se activan si las aceptas. <a href="/cookies">Más información</a>.</p>
+  <div class="acciones">
+    <button type="button" class="rechazar">Rechazar</button>
+    <button type="button" class="aceptar">Aceptar</button>
+  </div>
+</div>
+
+<script>
+/* Evento "Schedule" del píxel de Meta (solo con consentimiento).
+   eventID = identificador de la reserva de Cal.com, para que Meta
+   no lo cuente dos veces si también llega por la API de conversiones. */
+(function () {
+  var q = new URLSearchParams(location.search);
+  var uid = q.get("uid") || "";
+  var inicio = q.get("inicio");
+
+  if (inicio) {
+    var f = new Date(inicio);
+    if (!isNaN(f)) {
+      var txt = f.toLocaleString("es-ES", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" });
+      document.getElementById("cuando").textContent = "Nos vemos el " + txt + " (hora peninsular). Te hemos enviado un correo con la confirmación y el enlace de Google Meet.";
+    }
+  }
+
+  var CLAVE = "cd_schedule_" + (uid || "sin-uid");
+  function enviar() {
+    try { if (sessionStorage.getItem(CLAVE)) return; } catch (e) {}
+    var ok = window.CD.track("Schedule",
+      { content_name: "Llamada gratuita presupuestos", utm_content: q.get("utm_content") || "" },
+      uid ? { eventID: uid } : {});
+    if (ok) { try { sessionStorage.setItem(CLAVE, "1"); } catch (e) {} }
+  }
+  document.addEventListener("DOMContentLoaded", enviar);
+  document.addEventListener("cd:consentimiento", function (e) { if (e.detail === "aceptado") enviar(); });
+})();
+</script>
+</body>
+</html>
