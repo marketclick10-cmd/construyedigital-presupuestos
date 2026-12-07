@@ -1,0 +1,156 @@
+/* ==========================================================
+   Construye Digital · Landing VSL "Presupuestos automáticos"
+   Estructura: logo · etiqueta · titular · BOTÓN RESERVAR ·
+   vídeo · calendario · vídeos · botón final · pie
+   ========================================================== */
+@font-face{font-family:"Fraunces";font-weight:300 900;font-display:swap;src:url(fonts/fraunces-var.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:100 900;font-display:swap;src:url(fonts/inter-var.woff2) format("woff2")}
+@font-face{font-family:"DM Mono";font-weight:400;font-display:swap;src:url(fonts/dmmono-400.woff2) format("woff2")}
+
+:root{
+  --fondo:#030817; --fondo-2:#080F28;
+  --azul:#2060E0; --azul-claro:#4F90FF;
+  --texto:#EFF0F8; --suave:#A9B1CC; --coral:#FF5257;
+  --verde:#1FA86A;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace;
+  --brillo:0 0 24px 2px rgba(32,96,224,.53),0 0 60px 10px rgba(32,96,224,.23);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--fondo)}
+body{margin:0;font-family:var(--sans);color:var(--texto);line-height:1.5;font-size:16px;min-height:100vh;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% -5%,rgba(32,96,224,.30),transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 55%,rgba(32,96,224,.12),transparent 70%),
+    radial-gradient(ellipse 80% 30% at 50% 105%,rgba(32,96,224,.25),transparent 70%),
+    var(--fondo);
+}
+/* Rejilla sutil de fondo */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background-image:linear-gradient(rgba(79,144,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(79,144,255,.05) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 20%,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse 80% 60% at 50% 20%,#000 30%,transparent 80%)}
+img,video{max-width:100%;display:block}
+a{color:var(--azul-claro)}
+.saltar{position:absolute;left:-9999px}
+.saltar:focus{left:12px;top:12px;background:#fff;color:#000;padding:8px 12px;z-index:200}
+.envoltorio{width:100%;max-width:980px;margin:0 auto;padding:0 20px}
+
+/* ---------- Cabecera: logo + etiqueta ---------- */
+.vsl-hero{text-align:center;padding:30px 0 8px}
+.logo-caja{width:74px;height:74px;margin:0 auto;border-radius:18px;background:#fff;display:grid;place-items:center;
+  box-shadow:0 2px 12px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.07),0 0 30px rgba(32,96,224,.35)}
+.logo-caja img{width:54px;height:54px}
+.etiqueta{display:inline-flex;align-items:center;gap:10px;margin:28px auto 0;padding:10px 22px;border-radius:99px;
+  background:var(--fondo-2);border:1px solid rgba(50,110,240,.35);
+  font-size:.82rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--azul-claro)}
+.punto{width:7px;height:7px;border-radius:50%;background:var(--verde);box-shadow:0 0 0 4px rgba(31,168,106,.12);flex:none;animation:latido 2s infinite}
+@keyframes latido{50%{box-shadow:0 0 0 7px rgba(31,168,106,.04)}}
+
+/* ---------- Titular ---------- */
+.titular{font-family:var(--serif);font-weight:400;font-size:clamp(1.75rem,4.4vw,2.45rem);line-height:1.24;letter-spacing:-.02em;
+  max-width:800px;margin:26px auto 0;color:var(--texto);font-variation-settings:"opsz" 72}
+.titular strong{color:var(--azul-claro);font-weight:600}
+
+/* ---------- Botón principal (lo primero) ---------- */
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--azul);color:#fff;text-decoration:none;
+  font-family:var(--sans);font-weight:700;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;
+  padding:18px 40px;border-radius:99px;border:0;cursor:pointer;box-shadow:var(--brillo);transition:transform .2s,background .2s,box-shadow .2s}
+.boton:hover{background:#2a6cf0;transform:translateY(-2px);box-shadow:0 0 30px 4px rgba(32,96,224,.6),0 0 70px 14px rgba(32,96,224,.25)}
+.boton:focus-visible,.sonido:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.boton svg{width:19px;height:19px;flex:none}
+.boton--hero{margin-top:28px;animation:pulso 2.6s ease-in-out infinite}
+@keyframes pulso{50%{box-shadow:0 0 32px 6px rgba(32,96,224,.65),0 0 80px 16px rgba(32,96,224,.28)}}
+.micro{margin:14px 0 0;font-size:.86rem;color:var(--suave)}
+.micro span{white-space:nowrap}
+
+/* ---------- Vídeo principal ---------- */
+.video-zona{max-width:380px;margin:34px auto 0;position:relative}
+.marco{position:relative;background:#000;border:2px solid var(--azul);border-radius:14px;overflow:hidden;aspect-ratio:9/16;
+  box-shadow:0 0 0 1px rgba(79,144,255,.25),0 0 34px 4px rgba(32,96,224,.35),0 0 90px 12px rgba(32,96,224,.16)}
+.marco video{width:100%;height:100%;object-fit:cover}
+.sonido{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;
+  background:var(--azul);color:#fff;border:1px solid rgba(79,144,255,.6);border-radius:99px;padding:13px 26px;
+  font-family:var(--sans);font-weight:700;font-size:.86rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:var(--brillo);z-index:2;white-space:nowrap}
+.sonido svg{width:18px;height:18px}
+.sonido[hidden]{display:none}
+
+/* ---------- Calendario (en lugar del formulario) ---------- */
+.reservar{padding:64px 0 10px;scroll-margin-top:10px}
+.cabeza{text-align:center;margin-bottom:22px}
+.kicker{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--azul-claro);margin:0 0 10px}
+.cabeza h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,3.4vw,2rem);line-height:1.25;margin:0;letter-spacing:-.015em}
+.cabeza h2 strong{color:var(--azul-claro);font-weight:600}
+.cal-caja{max-width:900px;margin:0 auto;background:#fff;border-radius:6px;padding:10px;min-height:640px;overflow:hidden;color:#111;
+  box-shadow:0 0 0 1px rgba(79,144,255,.25),0 0 40px 4px rgba(32,96,224,.25)}
+#cal-inline{width:100%;min-height:620px;overflow:auto}
+.cal-aviso{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:560px;padding:32px;color:#555}
+.cal-aviso strong{color:#111;font-size:1.1rem;margin-bottom:8px}
+.cal-aviso a{color:var(--azul)}
+.garantias{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;margin:18px 0 0;padding:0;list-style:none;font-size:.86rem;color:var(--suave)}
+.garantias li::before{content:"✓ ";color:var(--verde);font-weight:700}
+
+/* ---------- Mira cómo funciona (2 vídeos) ---------- */
+.mira{padding:70px 0 10px}
+.columnas{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:860px;margin:30px auto 0}
+.col{text-align:center}
+.col .kicker{font-size:.72rem;letter-spacing:.14em}
+.col .frase{font-family:var(--serif);font-size:1.15rem;line-height:1.4;color:var(--coral);margin:0 auto 18px;max-width:400px;min-height:3.2em}
+.col .marco{max-width:340px;margin:0 auto;border-width:1.5px;border-radius:12px}
+.col video{cursor:pointer}
+
+/* ---------- Botón final ---------- */
+.final{text-align:center;padding:70px 0 40px}
+
+/* ---------- Pie ---------- */
+.pie{text-align:center;padding:40px 0 110px;color:#fff}
+.pie .copy{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;margin:0 0 14px}
+.pie nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px}
+.pie a,.pie button.enlace{color:#fff;font-size:.72rem;text-decoration:none;background:none;border:0;padding:0;font-family:var(--sans);cursor:pointer}
+.pie a:hover,.pie button.enlace:hover{text-decoration:underline}
+.pie .contacto{font-size:.72rem;color:var(--suave);margin:14px 0 0}
+.pie .contacto a{font-size:.72rem;color:var(--suave)}
+
+/* ---------- Botón fijo en móvil ---------- */
+.cta-movil{display:none}
+
+/* ---------- Banner de cookies ---------- */
+.cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:100;max-width:520px;margin-left:auto;background:#0B1433;color:var(--texto);
+  border:1px solid rgba(79,144,255,.35);border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.5);padding:20px}
+.cookies[hidden]{display:none}
+.cookies h2{font-size:1rem;margin:0 0 .4em;font-family:var(--sans)}
+.cookies p{font-size:.85rem;color:var(--suave);margin:0 0 14px}
+.cookies .acciones{display:flex;flex-wrap:wrap;gap:10px}
+.cookies .acciones button{flex:1 1 140px;padding:12px 16px;border-radius:99px;font-family:var(--sans);font-weight:700;font-size:.9rem;cursor:pointer}
+.cookies .aceptar{background:var(--azul);color:#fff;border:2px solid var(--azul)}
+.cookies .rechazar{background:transparent;color:var(--texto);border:2px solid rgba(239,240,248,.5)}
+
+/* Animación de entrada */
+.sube{opacity:0;transform:translateY(14px);animation:sube .7s ease forwards}
+.d1{animation-delay:.05s}.d2{animation-delay:.15s}.d3{animation-delay:.25s}.d4{animation-delay:.35s}.d5{animation-delay:.45s}
+@keyframes sube{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.sube{animation:none;opacity:1;transform:none}.boton--hero,.punto{animation:none}html{scroll-behavior:auto}}
+
+/* ---------- Móvil ---------- */
+@media (max-width:760px){
+  body{font-size:15px}
+  .vsl-hero{padding-top:22px}
+  .logo-caja{width:60px;height:60px;border-radius:15px}
+  .logo-caja img{width:44px;height:44px}
+  .etiqueta{font-size:.66rem;padding:8px 14px;gap:8px;margin-top:20px;letter-spacing:.05em}
+  .titular{margin-top:18px}
+  .boton{padding:17px 26px;font-size:.88rem;gap:10px}
+  .boton--hero{width:100%;max-width:420px}
+  .video-zona{max-width:300px;margin-top:26px}
+  .reservar{padding-top:48px}
+  .cal-caja{padding:2px;border-radius:6px}
+  .columnas{grid-template-columns:1fr;gap:44px}
+  .col .frase{min-height:0}
+  .col .marco{max-width:300px}
+  .cta-movil{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(3,8,23,.92);backdrop-filter:blur(8px);border-top:1px solid rgba(79,144,255,.25);transition:transform .25s}
+  .cta-movil .boton{width:100%;padding:15px 16px;animation:none}
+  .cta-movil.oculto{transform:translateY(110%)}
+  .cookies{left:10px;right:10px;bottom:10px;padding:16px}
+}
