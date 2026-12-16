@@ -19,6 +19,9 @@ AddType font/woff2 .woff2
   # 2) Webhook de Cal.com -> API de conversiones de Meta
   RewriteRule ^api/cal-webhook/?$ api/cal-webhook.php [L]
 
+  # 2b) Formularios de Meta (Lead Ads) -> WhatsApp de bienvenida
+  RewriteRule ^api/meta-leads/?$ api/meta-leads.php [L]
+
   # 3) Direcciones limpias: /gracias -> gracias.html
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
