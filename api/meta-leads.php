@@ -184,6 +184,9 @@ $resultado = ['ok' => true, 'leads' => []];
 foreach (($ev['entry'] ?? []) as $entrada) {
   foreach (($entrada['changes'] ?? []) as $cambio) {
     if (($cambio['field'] ?? '') !== 'leadgen') continue;
+    // Solo los formularios de la página de Construye Digital: los avisos de las páginas
+    // de los clientes (que el CRM reenvía aquí) se ignoran y nunca reciben este WhatsApp.
+    if ((string)($cambio['value']['page_id'] ?? '') !== cd_conf('META_PAGE_ID')) continue;
     $leadId = (string)($cambio['value']['leadgen_id'] ?? '');
     if ($leadId === '' || !ml_marcar_nuevo($leadId)) continue;
     cd_log('Lead ' . $leadId . ': aviso recibido del formulario ' . (string)($cambio['value']['form_id'] ?? '?'));
